@@ -1,0 +1,34 @@
+table_name,column_name,ordinal_position,data_type
+rpt_asset_status,asset_id,1,text
+rpt_asset_status,asset_name,2,text
+rpt_asset_status,asset_type,3,text
+rpt_asset_status,zone_id,4,text
+rpt_asset_status,zone_name,5,text
+rpt_asset_status,last_seen_at,6,timestamp without time zone
+rpt_asset_status,battery_pct,7,numeric
+rpt_asset_status,asset_status,8,text
+rpt_asset_utilization_daily,report_date,1,date
+rpt_asset_utilization_daily,asset_id,2,text
+rpt_asset_utilization_daily,asset_type,3,text
+rpt_asset_utilization_daily,tracked_minutes,4,numeric
+rpt_asset_utilization_daily,in_care_minutes,5,numeric
+rpt_asset_utilization_daily,utilization_pct,6,numeric
+rpt_zone_dwell_daily,report_date,1,date
+rpt_zone_dwell_daily,facility_id,2,text
+rpt_zone_dwell_daily,facility_name,3,text
+rpt_zone_dwell_daily,zone_id,4,text
+rpt_zone_dwell_daily,zone_name,5,text
+rpt_zone_dwell_daily,visits,6,integer
+rpt_zone_dwell_daily,distinct_assets,7,integer
+rpt_zone_dwell_daily,total_dwell_minutes,8,numeric
+rpt_zone_dwell_daily,avg_dwell_minutes,9,numeric
+trf_zone_visits,asset_id,1,text
+trf_zone_visits,visit_no,2,integer
+trf_zone_visits,zone_id,3,text
+trf_zone_visits,facility_id,4,text
+trf_zone_visits,zone_name,5,text
+trf_zone_visits,zone_type,6,text
+trf_zone_visits,visit_start,7,timestamp without time zone
+trf_zone_visits,visit_end,8,timestamp without time zone
+trf_zone_visits,readings,9,integer
+trf_zone_visits,dwell_minutes,10,numeric

@@ -1,0 +1,41 @@
+asset_id,asset_name,asset_type,zone_id,zone_name,last_seen_at,battery_pct,asset_status
+AST0001,Wheelchair 01,Wheelchair,F02-Z02,Emergency,2025-03-05 05:51:54,71.0,OFFLINE
+AST0002,Ventilator 02,Ventilator,F02-Z01,Storage,2025-03-05 23:58:13,54.5,OK
+AST0003,Patient Monitor 03,Patient Monitor,F02-Z04,Operating Room,2025-03-05 23:55:42,11.5,LOW_BATTERY
+AST0004,ECG Machine 04,ECG Machine,F02-Z06,Ward B,2025-03-05 23:57:50,86.6,OK
+AST0005,Infusion Pump 05,Infusion Pump,F01-Z03,ICU,2025-03-05 23:51:58,70.4,OK
+AST0006,Wheelchair 06,Wheelchair,F01-Z03,ICU,2025-03-05 23:52:46,51.1,OK
+AST0007,Ventilator 07,Ventilator,F01-Z06,Ward B,2025-03-05 23:48:47,18.7,LOW_BATTERY
+AST0008,Patient Monitor 08,Patient Monitor,F01-Z07,Biomed Workshop,2025-03-05 23:57:20,34.8,OK
+AST0009,ECG Machine 09,ECG Machine,F02-Z03,ICU,2025-03-05 23:43:09,25.3,OK
+AST0010,Infusion Pump 10,Infusion Pump,F01-Z05,Ward A,2025-03-05 23:44:56,20.5,OK
+AST0011,Wheelchair 11,Wheelchair,F01-Z07,Biomed Workshop,2025-03-05 23:46:46,60.5,OK
+AST0012,Ventilator 12,Ventilator,F02-Z06,Ward B,2025-03-05 23:55:07,19.0,LOW_BATTERY
+AST0013,Patient Monitor 13,Patient Monitor,F02-Z03,ICU,2025-03-05 23:56:27,49.2,OK
+AST0014,ECG Machine 14,ECG Machine,F02-Z06,Ward B,2025-03-04 23:46:57,31.0,OFFLINE
+AST0015,Infusion Pump 15,Infusion Pump,F01-Z01,Storage,2025-03-05 23:46:09,53.5,OK
+AST0016,Wheelchair 16,Wheelchair,F02-Z07,Biomed Workshop,2025-03-05 23:56:16,13.5,LOW_BATTERY
+AST0017,Ventilator 17,Ventilator,F01-Z02,Emergency,2025-03-05 23:59:36,90.9,OK
+AST0018,Patient Monitor 18,Patient Monitor,F02-Z07,Biomed Workshop,2025-03-05 23:53:35,38.4,OK
+AST0019,ECG Machine 19,ECG Machine,F01-Z03,ICU,2025-03-05 23:54:59,69.1,OK
+AST0020,Infusion Pump 20,Infusion Pump,F02-Z03,ICU,2025-03-05 23:53:49,54.0,OK
+AST0021,Wheelchair 21,Wheelchair,F02-Z04,Operating Room,2025-03-05 23:52:31,70.2,OK
+AST0022,Ventilator 22,Ventilator,F01-Z01,Storage,2025-03-05 23:49:15,58.0,OK
+AST0023,Patient Monitor 23,Patient Monitor,F01-Z02,Emergency,2025-03-05 23:59:49,38.4,OK
+AST0024,ECG Machine 24,ECG Machine,F01-Z03,ICU,2025-03-05 23:46:39,9.1,LOW_BATTERY
+AST0025,Infusion Pump 25,Infusion Pump,F01-Z01,Storage,2025-03-05 21:54:01,57.1,OK
+AST0026,Wheelchair 26,Wheelchair,F02-Z06,Ward B,2025-03-05 23:54:29,69.3,OK
+AST0027,Ventilator 27,Ventilator,F02-Z01,Storage,2025-03-05 02:57:18,42.5,OFFLINE
+AST0028,Patient Monitor 28,Patient Monitor,F01-Z03,ICU,2025-03-05 23:45:08,8.1,LOW_BATTERY
+AST0029,ECG Machine 29,ECG Machine,F01-Z04,Operating Room,2025-03-05 23:55:19,78.4,OK
+AST0030,Infusion Pump 30,Infusion Pump,F02-Z02,Emergency,2025-03-05 23:54:40,36.6,OK
+AST0031,Wheelchair 31,Wheelchair,F02-Z07,Biomed Workshop,2025-03-05 23:57:45,25.4,OK
+AST0032,Ventilator 32,Ventilator,F01-Z02,Emergency,2025-03-05 23:50:57,85.7,OK
+AST0033,Patient Monitor 33,Patient Monitor,F01-Z03,ICU,2025-03-05 23:46:04,84.0,OK
+AST0034,ECG Machine 34,ECG Machine,F02-Z01,Storage,2025-03-05 23:49:45,65.1,OK
+AST0035,Infusion Pump 35,Infusion Pump,F01-Z01,Storage,2025-03-05 23:59:32,80.9,OK
+AST0036,Wheelchair 36,Wheelchair,F01-Z05,Ward A,2025-03-05 23:57:16,25.7,OK
+AST0037,Ventilator 37,Ventilator,F01-Z05,Ward A,2025-03-05 23:49:16,34.3,OK
+AST0038,Patient Monitor 38,Patient Monitor,F01-Z07,Biomed Workshop,2025-03-05 23:54:13,46.9,OK
+AST0039,ECG Machine 39,ECG Machine,F01-Z05,Ward A,2025-03-05 23:52:02,63.2,OK
+AST0040,Infusion Pump 40,Infusion Pump,F01-Z07,Biomed Workshop,2025-03-05 03:06:58,58.4,OFFLINE

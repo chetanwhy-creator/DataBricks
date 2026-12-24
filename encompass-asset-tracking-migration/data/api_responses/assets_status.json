@@ -1,0 +1,408 @@
+{
+ "status_code": 200,
+ "body": {
+  "total": 40,
+  "items": [
+   {
+    "asset_id": "AST0001",
+    "asset_name": "Wheelchair 01",
+    "asset_type": "Wheelchair",
+    "zone_id": "F02-Z02",
+    "zone_name": "Emergency",
+    "last_seen_at": "2025-03-05 05:51:54",
+    "battery_pct": 71.0,
+    "asset_status": "OFFLINE"
+   },
+   {
+    "asset_id": "AST0002",
+    "asset_name": "Ventilator 02",
+    "asset_type": "Ventilator",
+    "zone_id": "F02-Z01",
+    "zone_name": "Storage",
+    "last_seen_at": "2025-03-05 23:58:13",
+    "battery_pct": 54.5,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0003",
+    "asset_name": "Patient Monitor 03",
+    "asset_type": "Patient Monitor",
+    "zone_id": "F02-Z04",
+    "zone_name": "Operating Room",
+    "last_seen_at": "2025-03-05 23:55:42",
+    "battery_pct": 11.5,
+    "asset_status": "LOW_BATTERY"
+   },
+   {
+    "asset_id": "AST0004",
+    "asset_name": "ECG Machine 04",
+    "asset_type": "ECG Machine",
+    "zone_id": "F02-Z06",
+    "zone_name": "Ward B",
+    "last_seen_at": "2025-03-05 23:57:50",
+    "battery_pct": 86.6,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0005",
+    "asset_name": "Infusion Pump 05",
+    "asset_type": "Infusion Pump",
+    "zone_id": "F01-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:51:58",
+    "battery_pct": 70.4,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0006",
+    "asset_name": "Wheelchair 06",
+    "asset_type": "Wheelchair",
+    "zone_id": "F01-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:52:46",
+    "battery_pct": 51.1,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0007",
+    "asset_name": "Ventilator 07",
+    "asset_type": "Ventilator",
+    "zone_id": "F01-Z06",
+    "zone_name": "Ward B",
+    "last_seen_at": "2025-03-05 23:48:47",
+    "battery_pct": 18.7,
+    "asset_status": "LOW_BATTERY"
+   },
+   {
+    "asset_id": "AST0008",
+    "asset_name": "Patient Monitor 08",
+    "asset_type": "Patient Monitor",
+    "zone_id": "F01-Z07",
+    "zone_name": "Biomed Workshop",
+    "last_seen_at": "2025-03-05 23:57:20",
+    "battery_pct": 34.8,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0009",
+    "asset_name": "ECG Machine 09",
+    "asset_type": "ECG Machine",
+    "zone_id": "F02-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:43:09",
+    "battery_pct": 25.3,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0010",
+    "asset_name": "Infusion Pump 10",
+    "asset_type": "Infusion Pump",
+    "zone_id": "F01-Z05",
+    "zone_name": "Ward A",
+    "last_seen_at": "2025-03-05 23:44:56",
+    "battery_pct": 20.5,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0011",
+    "asset_name": "Wheelchair 11",
+    "asset_type": "Wheelchair",
+    "zone_id": "F01-Z07",
+    "zone_name": "Biomed Workshop",
+    "last_seen_at": "2025-03-05 23:46:46",
+    "battery_pct": 60.5,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0012",
+    "asset_name": "Ventilator 12",
+    "asset_type": "Ventilator",
+    "zone_id": "F02-Z06",
+    "zone_name": "Ward B",
+    "last_seen_at": "2025-03-05 23:55:07",
+    "battery_pct": 19.0,
+    "asset_status": "LOW_BATTERY"
+   },
+   {
+    "asset_id": "AST0013",
+    "asset_name": "Patient Monitor 13",
+    "asset_type": "Patient Monitor",
+    "zone_id": "F02-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:56:27",
+    "battery_pct": 49.2,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0014",
+    "asset_name": "ECG Machine 14",
+    "asset_type": "ECG Machine",
+    "zone_id": "F02-Z06",
+    "zone_name": "Ward B",
+    "last_seen_at": "2025-03-04 23:46:57",
+    "battery_pct": 31.0,
+    "asset_status": "OFFLINE"
+   },
+   {
+    "asset_id": "AST0015",
+    "asset_name": "Infusion Pump 15",
+    "asset_type": "Infusion Pump",
+    "zone_id": "F01-Z01",
+    "zone_name": "Storage",
+    "last_seen_at": "2025-03-05 23:46:09",
+    "battery_pct": 53.5,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0016",
+    "asset_name": "Wheelchair 16",
+    "asset_type": "Wheelchair",
+    "zone_id": "F02-Z07",
+    "zone_name": "Biomed Workshop",
+    "last_seen_at": "2025-03-05 23:56:16",
+    "battery_pct": 13.5,
+    "asset_status": "LOW_BATTERY"
+   },
+   {
+    "asset_id": "AST0017",
+    "asset_name": "Ventilator 17",
+    "asset_type": "Ventilator",
+    "zone_id": "F01-Z02",
+    "zone_name": "Emergency",
+    "last_seen_at": "2025-03-05 23:59:36",
+    "battery_pct": 90.9,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0018",
+    "asset_name": "Patient Monitor 18",
+    "asset_type": "Patient Monitor",
+    "zone_id": "F02-Z07",
+    "zone_name": "Biomed Workshop",
+    "last_seen_at": "2025-03-05 23:53:35",
+    "battery_pct": 38.4,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0019",
+    "asset_name": "ECG Machine 19",
+    "asset_type": "ECG Machine",
+    "zone_id": "F01-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:54:59",
+    "battery_pct": 69.1,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0020",
+    "asset_name": "Infusion Pump 20",
+    "asset_type": "Infusion Pump",
+    "zone_id": "F02-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:53:49",
+    "battery_pct": 54.0,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0021",
+    "asset_name": "Wheelchair 21",
+    "asset_type": "Wheelchair",
+    "zone_id": "F02-Z04",
+    "zone_name": "Operating Room",
+    "last_seen_at": "2025-03-05 23:52:31",
+    "battery_pct": 70.2,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0022",
+    "asset_name": "Ventilator 22",
+    "asset_type": "Ventilator",
+    "zone_id": "F01-Z01",
+    "zone_name": "Storage",
+    "last_seen_at": "2025-03-05 23:49:15",
+    "battery_pct": 58.0,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0023",
+    "asset_name": "Patient Monitor 23",
+    "asset_type": "Patient Monitor",
+    "zone_id": "F01-Z02",
+    "zone_name": "Emergency",
+    "last_seen_at": "2025-03-05 23:59:49",
+    "battery_pct": 38.4,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0024",
+    "asset_name": "ECG Machine 24",
+    "asset_type": "ECG Machine",
+    "zone_id": "F01-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:46:39",
+    "battery_pct": 9.1,
+    "asset_status": "LOW_BATTERY"
+   },
+   {
+    "asset_id": "AST0025",
+    "asset_name": "Infusion Pump 25",
+    "asset_type": "Infusion Pump",
+    "zone_id": "F01-Z01",
+    "zone_name": "Storage",
+    "last_seen_at": "2025-03-05 21:54:01",
+    "battery_pct": 57.1,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0026",
+    "asset_name": "Wheelchair 26",
+    "asset_type": "Wheelchair",
+    "zone_id": "F02-Z06",
+    "zone_name": "Ward B",
+    "last_seen_at": "2025-03-05 23:54:29",
+    "battery_pct": 69.3,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0027",
+    "asset_name": "Ventilator 27",
+    "asset_type": "Ventilator",
+    "zone_id": "F02-Z01",
+    "zone_name": "Storage",
+    "last_seen_at": "2025-03-05 02:57:18",
+    "battery_pct": 42.5,
+    "asset_status": "OFFLINE"
+   },
+   {
+    "asset_id": "AST0028",
+    "asset_name": "Patient Monitor 28",
+    "asset_type": "Patient Monitor",
+    "zone_id": "F01-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:45:08",
+    "battery_pct": 8.1,
+    "asset_status": "LOW_BATTERY"
+   },
+   {
+    "asset_id": "AST0029",
+    "asset_name": "ECG Machine 29",
+    "asset_type": "ECG Machine",
+    "zone_id": "F01-Z04",
+    "zone_name": "Operating Room",
+    "last_seen_at": "2025-03-05 23:55:19",
+    "battery_pct": 78.4,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0030",
+    "asset_name": "Infusion Pump 30",
+    "asset_type": "Infusion Pump",
+    "zone_id": "F02-Z02",
+    "zone_name": "Emergency",
+    "last_seen_at": "2025-03-05 23:54:40",
+    "battery_pct": 36.6,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0031",
+    "asset_name": "Wheelchair 31",
+    "asset_type": "Wheelchair",
+    "zone_id": "F02-Z07",
+    "zone_name": "Biomed Workshop",
+    "last_seen_at": "2025-03-05 23:57:45",
+    "battery_pct": 25.4,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0032",
+    "asset_name": "Ventilator 32",
+    "asset_type": "Ventilator",
+    "zone_id": "F01-Z02",
+    "zone_name": "Emergency",
+    "last_seen_at": "2025-03-05 23:50:57",
+    "battery_pct": 85.7,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0033",
+    "asset_name": "Patient Monitor 33",
+    "asset_type": "Patient Monitor",
+    "zone_id": "F01-Z03",
+    "zone_name": "ICU",
+    "last_seen_at": "2025-03-05 23:46:04",
+    "battery_pct": 84.0,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0034",
+    "asset_name": "ECG Machine 34",
+    "asset_type": "ECG Machine",
+    "zone_id": "F02-Z01",
+    "zone_name": "Storage",
+    "last_seen_at": "2025-03-05 23:49:45",
+    "battery_pct": 65.1,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0035",
+    "asset_name": "Infusion Pump 35",
+    "asset_type": "Infusion Pump",
+    "zone_id": "F01-Z01",
+    "zone_name": "Storage",
+    "last_seen_at": "2025-03-05 23:59:32",
+    "battery_pct": 80.9,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0036",
+    "asset_name": "Wheelchair 36",
+    "asset_type": "Wheelchair",
+    "zone_id": "F01-Z05",
+    "zone_name": "Ward A",
+    "last_seen_at": "2025-03-05 23:57:16",
+    "battery_pct": 25.7,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0037",
+    "asset_name": "Ventilator 37",
+    "asset_type": "Ventilator",
+    "zone_id": "F01-Z05",
+    "zone_name": "Ward A",
+    "last_seen_at": "2025-03-05 23:49:16",
+    "battery_pct": 34.3,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0038",
+    "asset_name": "Patient Monitor 38",
+    "asset_type": "Patient Monitor",
+    "zone_id": "F01-Z07",
+    "zone_name": "Biomed Workshop",
+    "last_seen_at": "2025-03-05 23:54:13",
+    "battery_pct": 46.9,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0039",
+    "asset_name": "ECG Machine 39",
+    "asset_type": "ECG Machine",
+    "zone_id": "F01-Z05",
+    "zone_name": "Ward A",
+    "last_seen_at": "2025-03-05 23:52:02",
+    "battery_pct": 63.2,
+    "asset_status": "OK"
+   },
+   {
+    "asset_id": "AST0040",
+    "asset_name": "Infusion Pump 40",
+    "asset_type": "Infusion Pump",
+    "zone_id": "F01-Z07",
+    "zone_name": "Biomed Workshop",
+    "last_seen_at": "2025-03-05 03:06:58",
+    "battery_pct": 58.4,
+    "asset_status": "OFFLINE"
+   }
+  ]
+ }
+}

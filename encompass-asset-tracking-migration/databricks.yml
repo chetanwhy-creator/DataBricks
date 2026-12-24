@@ -1,0 +1,37 @@
+# Declarative Automation Bundle (formerly Databricks Asset Bundle)
+# One code base, three environments. Free Edition has a single workspace, so the environments are
+# separated by schema prefix. In a company, give each target its own workspace host.
+bundle:
+  name: encompass-asset-tracking-migration
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog to write to
+    default: workspace
+  schema_prefix:
+    description: Prefix of the schemas created by the project
+    default: encompass
+
+targets:
+  dev:
+    mode: development      # pauses schedules and prefixes resource names with your user name
+    default: true
+    presets:
+      name_prefix: "[dev] "
+  test:
+    variables:
+      schema_prefix: encompass_test
+    presets:
+      name_prefix: "[test] "
+      trigger_pause_status: PAUSED
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/test
+  prod:
+    mode: production
+    variables:
+      schema_prefix: encompass_prod
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/prod

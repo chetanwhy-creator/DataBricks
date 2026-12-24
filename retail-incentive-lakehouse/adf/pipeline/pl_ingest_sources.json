@@ -1,0 +1,196 @@
+{
+  "name": "pl_ingest_sources",
+  "properties": {
+    "description": "Copies one month of source files as they are into ADLS Gen2: landing/<period>/<file>",
+    "parameters": {
+      "period": {
+        "type": "string"
+      }
+    },
+    "activities": [
+      {
+        "name": "Copy sales from SFTP",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "BinarySource",
+            "storeSettings": {
+              "type": "SftpReadSettings",
+              "recursive": false
+            }
+          },
+          "sink": {
+            "type": "BinarySink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            }
+          },
+          "enableStaging": false
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_sftp_file",
+            "type": "DatasetReference",
+            "parameters": {
+              "period": {
+                "value": "@pipeline().parameters.period",
+                "type": "Expression"
+              },
+              "fileName": "sales_transactions.csv"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_adls_landing",
+            "type": "DatasetReference",
+            "parameters": {
+              "period": {
+                "value": "@pipeline().parameters.period",
+                "type": "Expression"
+              },
+              "fileName": "sales_transactions.csv"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Copy schemes from HTTPS",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 3,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "BinarySource",
+            "storeSettings": {
+              "type": "HttpReadSettings",
+              "requestMethod": "GET"
+            }
+          },
+          "sink": {
+            "type": "BinarySink",
+            "storeSettings": {
+              "type": "AzureBlobFSWriteSettings"
+            }
+          },
+          "enableStaging": false
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_https_file",
+            "type": "DatasetReference",
+            "parameters": {
+              "period": {
+                "value": "@pipeline().parameters.period",
+                "type": "Expression"
+              },
+              "fileName": "schemes.json"
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_adls_landing",
+            "type": "DatasetReference",
+            "parameters": {
+              "period": {
+                "value": "@pipeline().parameters.period",
+                "type": "Expression"
+              },
+              "fileName": "schemes.json"
+            }
+          }
+        ]
+      },
+      {
+        "name": "For each master file",
+        "type": "ForEach",
+        "dependsOn": [],
+        "typeProperties": {
+          "items": {
+            "value": "@createArray('retailers.csv','distributors.csv','targets.csv')",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 3,
+          "activities": [
+            {
+              "name": "Copy master file from Blob",
+              "type": "Copy",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 3,
+                "retryIntervalInSeconds": 120,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "source": {
+                  "type": "BinarySource",
+                  "storeSettings": {
+                    "type": "AzureBlobStorageReadSettings",
+                    "recursive": false
+                  }
+                },
+                "sink": {
+                  "type": "BinarySink",
+                  "storeSettings": {
+                    "type": "AzureBlobFSWriteSettings"
+                  }
+                },
+                "enableStaging": false
+              },
+              "inputs": [
+                {
+                  "referenceName": "ds_blob_file",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "period": {
+                      "value": "@pipeline().parameters.period",
+                      "type": "Expression"
+                    },
+                    "fileName": {
+                      "value": "@item()",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              ],
+              "outputs": [
+                {
+                  "referenceName": "ds_adls_landing",
+                  "type": "DatasetReference",
+                  "parameters": {
+                    "period": {
+                      "value": "@pipeline().parameters.period",
+                      "type": "Expression"
+                    },
+                    "fileName": {
+                      "value": "@item()",
+                      "type": "Expression"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

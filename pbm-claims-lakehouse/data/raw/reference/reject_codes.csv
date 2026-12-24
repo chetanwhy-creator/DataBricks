@@ -1,0 +1,13 @@
+reject_code,reject_description
+07,M/I Cardholder ID
+19,M/I Days Supply
+21,M/I Product/Service ID
+25,M/I Prescriber ID
+41,Submit Bill To Other Processor Or Primary Payer
+65,Patient Is Not Covered
+69,Filled After Coverage Terminated
+70,Product/Service Not Covered
+75,Prior Authorization Required
+76,Plan Limitations Exceeded
+79,Refill Too Soon
+88,DUR Reject Error

@@ -1,0 +1,14 @@
+resources:
+  pipelines:
+    asset_tracking:
+      name: encompass-asset-tracking
+      catalog: ${var.catalog}
+      schema: ${var.schema_prefix}_lakehouse
+      serverless: true
+      continuous: false
+      libraries:
+        - notebook:
+            path: ../pipelines/asset_tracking_dlt.py
+      configuration:
+        encompass.source_path: ${workspace.file_path}/src
+        encompass.landing_path: /Volumes/${var.catalog}/${var.schema_prefix}_bronze/landing

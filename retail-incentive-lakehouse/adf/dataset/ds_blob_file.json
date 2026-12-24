@@ -1,0 +1,33 @@
+{
+  "name": "ds_blob_file",
+  "properties": {
+    "type": "Binary",
+    "linkedServiceName": {
+      "referenceName": "ls_blob_master",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "period": {
+        "type": "string"
+      },
+      "fileName": {
+        "type": "string"
+      }
+    },
+    "annotations": [],
+    "typeProperties": {
+      "location": {
+        "type": "AzureBlobStorageLocation",
+        "container": "master-data",
+        "folderPath": {
+          "value": "@dataset().period",
+          "type": "Expression"
+        },
+        "fileName": {
+          "value": "@dataset().fileName",
+          "type": "Expression"
+        }
+      }
+    }
+  }
+}

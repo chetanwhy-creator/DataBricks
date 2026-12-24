@@ -1,0 +1,11 @@
+{
+  "name": "ls_https_schemes",
+  "properties": {
+    "type": "HttpServer",
+    "typeProperties": {
+      "url": "https://<scheme-master-host>/",
+      "enableServerCertificateValidation": true,
+      "authenticationType": "Anonymous"
+    }
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "datasets": [
+    {
+      "name": "rev",
+      "displayName": "Department revenue",
+      "queryLines": [
+        "SELECT * FROM workspace.hospital_gold.kpi_department_revenue"
+      ]
+    },
+    {
+      "name": "doc",
+      "displayName": "Doctors",
+      "queryLines": [
+        "SELECT * FROM workspace.hospital_gold.kpi_doctor_utilization"
+      ]
+    },
+    {
+      "name": "lab",
+      "displayName": "Laboratory",
+      "queryLines": [
+        "SELECT * FROM workspace.hospital_gold.kpi_lab_turnaround"
+      ]
+    },
+    {
+      "name": "age",
+      "displayName": "Outstanding bills",
+      "queryLines": [
+        "SELECT * FROM workspace.hospital_gold.kpi_outstanding_aging"
+      ]
+    },
+    {
+      "name": "def",
+      "displayName": "Defects",
+      "queryLines": [
+        "SELECT status, COUNT(*) AS defects FROM workspace.hospital_qa.defects GROUP BY status"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "page1",
+      "displayName": "Hospital overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Hospital overview"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "w0",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rev",
+                  "fields": [
+                    {
+                      "name": "sum(billed_amount)",
+                      "expression": "SUM(`billed_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(billed_amount)",
+                  "displayName": "Billed amount"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Billed amount"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "w1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rev",
+                  "fields": [
+                    {
+                      "name": "sum(collected_amount)",
+                      "expression": "SUM(`collected_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(collected_amount)",
+                  "displayName": "Collected amount"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Collected amount"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "w2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rev",
+                  "fields": [
+                    {
+                      "name": "sum(outstanding_amount)",
+                      "expression": "SUM(`outstanding_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(outstanding_amount)",
+                  "displayName": "Outstanding amount"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Outstanding amount"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "w3",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "rev",
+                  "fields": [
+                    {
+                      "name": "department_name",
+                      "expression": "`department_name`"
+                    },
+                    {
+                      "name": "sum(billed_amount)",
+                      "expression": "SUM(`billed_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "department_name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Department name"
+                },
+                "y": {
+                  "fieldName": "sum(billed_amount)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Billed amount"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Billed amount by department"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "w4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "doc",
+                  "fields": [
+                    {
+                      "name": "doctor_id",
+                      "expression": "`doctor_id`"
+                    },
+                    {
+                      "name": "sum(no_show_rate_pct)",
+                      "expression": "SUM(`no_show_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "doctor_id",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Doctor id"
+                },
+                "y": {
+                  "fieldName": "sum(no_show_rate_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "No show rate pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "No-show rate % by doctor"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "w5",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "lab",
+                  "fields": [
+                    {
+                      "name": "test_name",
+                      "expression": "`test_name`"
+                    },
+                    {
+                      "name": "sum(avg_hours)",
+                      "expression": "SUM(`avg_hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "test_name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Test name"
+                },
+                "y": {
+                  "fieldName": "sum(avg_hours)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Avg hours"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Average lab turnaround (hours)"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "w6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "age",
+                  "fields": [
+                    {
+                      "name": "age_bucket",
+                      "expression": "`age_bucket`"
+                    },
+                    {
+                      "name": "sum(outstanding_amount)",
+                      "expression": "SUM(`outstanding_amount`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "age_bucket",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Age bucket"
+                },
+                "y": {
+                  "fieldName": "sum(outstanding_amount)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Outstanding amount"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Outstanding amount by age"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 8,
+            "width": 2,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "w7",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "def",
+                  "fields": [
+                    {
+                      "name": "status",
+                      "expression": "`status`"
+                    },
+                    {
+                      "name": "sum(defects)",
+                      "expression": "SUM(`defects`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "status",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Status"
+                },
+                "y": {
+                  "fieldName": "sum(defects)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Defects"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Data defects by status"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 8,
+            "width": 2,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ]
+}

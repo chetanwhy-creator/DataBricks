@@ -1,0 +1,41 @@
+asset_id,asset_name,asset_type,facility_id,purchase_date
+AST0001,Wheelchair 01,Wheelchair,F02,2024-09-15
+AST0002,Ventilator 02,Ventilator,F02,2022-04-15
+AST0003,Patient Monitor 03,Patient Monitor,F02,2023-03-15
+AST0004,ECG Machine 04,ECG Machine,F02,2020-03-15
+AST0005,Infusion Pump 05,Infusion Pump,F01,2022-07-15
+AST0006,Wheelchair 06,Wheelchair,F01,2022-01-15
+AST0007,Ventilator 07,Ventilator,F01,2018-01-15
+AST0008,Patient Monitor 08,Patient Monitor,F01,2022-01-15
+AST0009,ECG Machine 09,ECG Machine,F02,2021-04-15
+AST0010,Infusion Pump 10,Infusion Pump,F01,2023-05-15
+AST0011,Wheelchair 11,Wheelchair,F01,2023-02-15
+AST0012,Ventilator 12,Ventilator,F02,2021-09-15
+AST0013,Patient Monitor 13,Patient Monitor,F02,2020-04-15
+AST0014,ECG Machine 14,ECG Machine,F02,2018-02-15
+AST0015,Infusion Pump 15,Infusion Pump,F01,2021-02-15
+AST0016,Wheelchair 16,Wheelchair,F02,2018-01-15
+AST0017,Ventilator 17,Ventilator,F01,2019-04-15
+AST0018,Patient Monitor 18,Patient Monitor,F02,2021-07-15
+AST0019,ECG Machine 19,ECG Machine,F01,2022-04-15
+AST0020,Infusion Pump 20,Infusion Pump,F02,2020-02-15
+AST0021,Wheelchair 21,Wheelchair,F02,2018-07-15
+AST0022,Ventilator 22,Ventilator,F01,2019-02-15
+AST0023,Patient Monitor 23,Patient Monitor,F01,2021-08-15
+AST0024,ECG Machine 24,ECG Machine,F01,2021-09-15
+AST0025,Infusion Pump 25,Infusion Pump,F01,2021-07-15
+AST0026,Wheelchair 26,Wheelchair,F02,2021-04-15
+AST0027,Ventilator 27,Ventilator,F02,2024-05-15
+AST0028,Patient Monitor 28,Patient Monitor,F01,2019-07-15
+AST0029,ECG Machine 29,ECG Machine,F01,2018-03-15
+AST0030,Infusion Pump 30,Infusion Pump,F02,2020-01-15
+AST0031,Wheelchair 31,Wheelchair,F02,2024-05-15
+AST0032,Ventilator 32,Ventilator,F01,2018-02-15
+AST0033,Patient Monitor 33,Patient Monitor,F01,2018-06-15
+AST0034,ECG Machine 34,ECG Machine,F02,2019-08-15
+AST0035,Infusion Pump 35,Infusion Pump,F01,2024-07-15
+AST0036,Wheelchair 36,Wheelchair,F01,2020-04-15
+AST0037,Ventilator 37,Ventilator,F01,2023-04-15
+AST0038,Patient Monitor 38,Patient Monitor,F01,2023-07-15
+AST0039,ECG Machine 39,ECG Machine,F01,2021-01-15
+AST0040,Infusion Pump 40,Infusion Pump,F01,2018-09-15

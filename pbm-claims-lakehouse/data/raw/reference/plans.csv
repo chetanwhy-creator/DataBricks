@@ -1,0 +1,5 @@
+plan_id,plan_name,line_of_business,bin_number,pcn,group_id
+PLN01,Aloha Medicaid FFS,Medicaid FFS,999001,ALOHAFFS,GRPA1
+PLN02,Aloha Medicaid MCO,Medicaid MCO,999001,ALOHAMCO,GRPA2
+PLN03,Pioneer Commercial PPO,Commercial,999002,PIONEER,GRPB1
+PLN04,Silver Years Part D,Medicare Part D,999003,SILVERD,GRPC1

@@ -1,0 +1,38 @@
+openapi: 3.0.3
+info:
+  title: Encompass Asset Status API (sample contract)
+  version: 1.0.0
+  description: Paste this file into https://editor.swagger.io to view it.
+paths:
+  /assets/status:
+    get:
+      summary: Last known location and health of every asset
+      parameters:
+        - {name: facility_id, in: query, required: false, schema: {type: string}}
+      responses:
+        "200":
+          description: Asset list
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [total, items]
+                properties:
+                  total: {type: integer}
+                  items:
+                    type: array
+                    items: {$ref: "#/components/schemas/AssetStatus"}
+        "401": {description: Missing or invalid token}
+components:
+  schemas:
+    AssetStatus:
+      type: object
+      required: [asset_id, asset_name, zone_id, zone_name, last_seen_at, battery_pct, asset_status]
+      properties:
+        asset_id: {type: string, example: AST0001}
+        asset_name: {type: string}
+        zone_id: {type: string, example: F02-Z02}
+        zone_name: {type: string}
+        last_seen_at: {type: string, example: "2025-03-05 05:51:54"}
+        battery_pct: {type: number, minimum: 0, maximum: 100}
+        asset_status: {type: string, enum: [OK, OFFLINE, LOW_BATTERY, NEVER_SEEN]}

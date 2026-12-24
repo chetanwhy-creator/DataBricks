@@ -1,0 +1,136 @@
+{
+  "name": "pl_monthly_incentives",
+  "properties": {
+    "description": "Ingest files, run the Databricks Job, send an alert when a step fails",
+    "parameters": {
+      "period": {
+        "type": "string"
+      },
+      "databricksJobId": {
+        "type": "string"
+      },
+      "alertUrl": {
+        "type": "string",
+        "defaultValue": "<HTTP trigger URL of a Logic App that sends the email>"
+      }
+    },
+    "activities": [
+      {
+        "name": "Ingest sources",
+        "type": "ExecutePipeline",
+        "dependsOn": [],
+        "typeProperties": {
+          "pipeline": {
+            "referenceName": "pl_ingest_sources",
+            "type": "PipelineReference"
+          },
+          "waitOnCompletion": true,
+          "parameters": {
+            "period": {
+              "value": "@pipeline().parameters.period",
+              "type": "Expression"
+            }
+          }
+        }
+      },
+      {
+        "name": "Run Databricks Job",
+        "type": "DatabricksJob",
+        "dependsOn": [
+          {
+            "activity": "Ingest sources",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "jobId": {
+            "value": "@pipeline().parameters.databricksJobId",
+            "type": "Expression"
+          },
+          "jobParameters": {
+            "landing_mode": "adf"
+          }
+        },
+        "linkedServiceName": {
+          "referenceName": "ls_databricks",
+          "type": "LinkedServiceReference"
+        }
+      },
+      {
+        "name": "Alert ingest failed",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "Ingest sources",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "method": "POST",
+          "url": {
+            "value": "@pipeline().parameters.alertUrl",
+            "type": "Expression"
+          },
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "value": "@json(concat('{\"pipeline\":\"', pipeline().Pipeline, '\",\"period\":\"', pipeline().parameters.period, '\",\"runId\":\"', pipeline().RunId, '\",\"failedStep\":\"Ingest sources\"}'))",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "Alert job failed",
+        "type": "WebActivity",
+        "dependsOn": [
+          {
+            "activity": "Run Databricks Job",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "method": "POST",
+          "url": {
+            "value": "@pipeline().parameters.alertUrl",
+            "type": "Expression"
+          },
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": {
+            "value": "@json(concat('{\"pipeline\":\"', pipeline().Pipeline, '\",\"period\":\"', pipeline().parameters.period, '\",\"runId\":\"', pipeline().RunId, '\",\"failedStep\":\"Run Databricks Job\"}'))",
+            "type": "Expression"
+          }
+        }
+      }
+    ]
+  }
+}

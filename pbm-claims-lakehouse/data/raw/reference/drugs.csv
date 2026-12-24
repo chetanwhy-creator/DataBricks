@@ -1,0 +1,25 @@
+ndc,drug_name,strength,therapeutic_class,brand_generic,unit_cost,typical_quantity
+99999100010,Metformin HCl,500 MG,Antidiabetic,G,0.05,60
+99999100111,Metformin HCl,1000 MG,Antidiabetic,G,0.08,60
+99999100212,Insulin Glargine,100 U/ML,Antidiabetic,B,9.50,15
+99999100313,Semaglutide,1 MG/DOSE,Antidiabetic,B,310.00,3
+99999100414,Atorvastatin,20 MG,Cardiovascular,G,0.07,30
+99999100510,Atorvastatin,40 MG,Cardiovascular,G,0.09,30
+99999100611,Lisinopril,10 MG,Cardiovascular,G,0.04,30
+99999100712,Amlodipine,5 MG,Cardiovascular,G,0.04,30
+99999100813,Apixaban,5 MG,Cardiovascular,B,9.10,60
+99999100914,Losartan,50 MG,Cardiovascular,G,0.06,30
+99999101010,Albuterol HFA,90 MCG,Respiratory,G,3.90,8.5
+99999101111,Fluticasone-Salmeterol,250-50 MCG,Respiratory,G,1.60,60
+99999101212,Montelukast,10 MG,Respiratory,G,0.12,30
+99999101313,Sertraline,50 MG,Behavioral Health,G,0.08,30
+99999101414,Escitalopram,10 MG,Behavioral Health,G,0.09,30
+99999101510,Aripiprazole,5 MG,Behavioral Health,G,0.21,30
+99999101611,Amoxicillin,500 MG,Anti-infective,G,0.11,21
+99999101712,Azithromycin,250 MG,Anti-infective,G,0.95,6
+99999101813,Oseltamivir,75 MG,Anti-infective,G,2.40,10
+99999101914,Adalimumab,40 MG/0.4ML,Specialty Immunology,B,2850.00,2
+99999102010,Etanercept,50 MG/ML,Specialty Immunology,B,1480.00,4
+99999102111,Omeprazole,20 MG,Gastrointestinal,G,0.06,30
+99999102212,Pantoprazole,40 MG,Gastrointestinal,G,0.07,30
+99999102313,Gabapentin,300 MG,Pain & Neurology,G,0.09,90

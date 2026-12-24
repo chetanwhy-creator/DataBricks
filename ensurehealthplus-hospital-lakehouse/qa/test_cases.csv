@@ -1,0 +1,18 @@
+test_case_id,module,title,severity,test_type,sql,expected
+TC_PAT_01,Patient,Patient id is unique in Silver,Critical,Validation,SELECT COUNT(*) - COUNT(DISTINCT patient_id) FROM {silver}.patients,0
+TC_PAT_02,Patient,Gold patient dimension has no personal data columns,Critical,Security,"SELECT COUNT(*) FROM {gold}.column_inventory WHERE table_name IN ('dim_patient','fact_appointments') AND column_name IN ('patient_id','first_name','last_name','phone','email','birth_date')",0
+TC_PAT_03,Patient,Every Silver patient is in the Gold dimension,Critical,Integration,SELECT (SELECT COUNT(*) FROM {silver}.patients) - (SELECT COUNT(*) FROM {gold}.dim_patient),0
+TC_APP_01,Appointment,No appointment refers to an unknown patient,Critical,Integration,SELECT COUNT(*) FROM {silver}.appointments a LEFT ANTI JOIN {silver}.patients p ON p.patient_id = a.patient_id,0
+TC_APP_02,Appointment,No appointment refers to an unknown doctor,Critical,Integration,SELECT COUNT(*) FROM {silver}.appointments a LEFT ANTI JOIN {silver}.doctors d ON d.doctor_id = a.doctor_id,0
+TC_APP_03,Appointment,Only allowed status values are present,Major,Validation,"SELECT COUNT(*) FROM {silver}.appointments WHERE status NOT IN ('SCHEDULED','COMPLETED','CANCELLED','NO_SHOW')",0
+TC_APP_04,Appointment,KPI total equals the number of appointments,Critical,DB Validation,SELECT (SELECT COUNT(*) FROM {silver}.appointments) - (SELECT SUM(total_appointments) FROM {gold}.kpi_doctor_utilization),0
+TC_LAB_01,Laboratory,No lab report is dated before its order,Major,Negative,SELECT COUNT(*) FROM {silver}.lab_orders WHERE reported_at < ordered_at,0
+TC_LAB_02,Laboratory,A reported test never has a PENDING result,Major,Business Rule,SELECT COUNT(*) FROM {silver}.lab_orders WHERE reported_at IS NOT NULL AND result_flag = 'PENDING',0
+TC_PHA_01,Pharmacy,Prescription quantity is at least 1,Major,Boundary,SELECT COUNT(*) FROM {silver}.prescriptions WHERE quantity < 1,0
+TC_PHA_02,Pharmacy,Pharmacy amount on the invoice equals quantity x price,Major,Business Rule,"SELECT COUNT(*) FROM {silver}.invoices i LEFT JOIN (SELECT appointment_id, SUM(quantity * unit_price) AS amount FROM {silver}.prescriptions GROUP BY appointment_id) r ON r.appointment_id = i.appointment_id WHERE r.amount IS NOT NULL AND i.pharmacy_amount <> r.amount",0
+TC_BIL_01,Billing,Invoice total equals its parts minus discount,Critical,Business Rule,SELECT COUNT(*) FROM {silver}.invoices WHERE total_amount <> consultation_amount + lab_amount + pharmacy_amount - discount_amount,0
+TC_BIL_02,Billing,No invoice is paid more than its total,Major,Business Rule,SELECT COUNT(*) FROM {gold}.fact_billing WHERE paid_amount > total_amount,0
+TC_BIL_03,Billing,An invoice marked PAID is fully paid,Major,Business Rule,SELECT COUNT(*) FROM {gold}.fact_billing WHERE invoice_status = 'PAID' AND paid_amount < total_amount,0
+TC_BIL_04,Billing,Billed amount in Gold equals Silver,Critical,DB Validation,SELECT (SELECT SUM(total_amount) FROM {silver}.invoices) - (SELECT SUM(billed_amount) FROM {gold}.kpi_department_revenue),0
+TC_BIL_05,Billing,Collected amount in Gold equals successful payments in Silver,Critical,DB Validation,SELECT (SELECT SUM(amount) FROM {silver}.payments WHERE status = 'SUCCESS') - (SELECT SUM(collected_amount) FROM {gold}.kpi_department_revenue),0
+TC_ETL_01,Data Load,Every source key is in Silver or in open quarantine,Critical,Completeness,SELECT SUM(missing_keys) FROM {silver}.load_audit_latest,0

@@ -1,0 +1,38 @@
+{
+  "name": "tr_monthly",
+  "properties": {
+    "runtimeState": "Stopped",
+    "type": "ScheduleTrigger",
+    "pipelines": [
+      {
+        "pipelineReference": {
+          "referenceName": "pl_monthly_incentives",
+          "type": "PipelineReference"
+        },
+        "parameters": {
+          "period": "@formatDateTime(addToTime(trigger().scheduledTime, -1, 'Month'), 'yyyy-MM')",
+          "databricksJobId": "<job-id>"
+        }
+      }
+    ],
+    "typeProperties": {
+      "recurrence": {
+        "frequency": "Month",
+        "interval": 1,
+        "startTime": "2025-02-02T01:30:00Z",
+        "timeZone": "UTC",
+        "schedule": {
+          "minutes": [
+            30
+          ],
+          "hours": [
+            1
+          ],
+          "monthDays": [
+            2
+          ]
+        }
+      }
+    }
+  }
+}

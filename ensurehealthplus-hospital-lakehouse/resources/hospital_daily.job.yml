@@ -1,0 +1,54 @@
+resources:
+  jobs:
+    hospital_daily:
+      name: hospital-daily-load
+      description: Nightly load of the hospital database, reporting tables and QA suite
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0 2 * * ?"
+        timezone_id: Asia/Kolkata
+        pause_status: PAUSED          # change to UNPAUSED to switch the schedule on
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema_prefix
+          default: ${var.schema_prefix}
+        - name: batch
+          default: next
+      tasks:
+        - task_key: setup
+          notebook_task:
+            notebook_path: ../notebooks/00_setup.py
+        - task_key: land_extract
+          depends_on: [{task_key: setup}]
+          notebook_task:
+            notebook_path: ../notebooks/01_land_extract.py
+        - task_key: bronze
+          depends_on: [{task_key: land_extract}]
+          max_retries: 2
+          min_retry_interval_millis: 60000
+          notebook_task:
+            notebook_path: ../notebooks/02_bronze_ingest.py
+        - task_key: silver
+          depends_on: [{task_key: bronze}]
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          notebook_task:
+            notebook_path: ../notebooks/03_silver_merge.py
+        - task_key: gold
+          depends_on: [{task_key: silver}]
+          max_retries: 1
+          min_retry_interval_millis: 60000
+          notebook_task:
+            notebook_path: ../notebooks/04_gold_reporting.py
+        - task_key: qa_suite
+          depends_on: [{task_key: gold}]
+          notebook_task:
+            notebook_path: ../notebooks/05_qa_suite.py
+        - task_key: optimize
+          depends_on: [{task_key: qa_suite}]
+          notebook_task:
+            notebook_path: ../notebooks/06_optimize.py

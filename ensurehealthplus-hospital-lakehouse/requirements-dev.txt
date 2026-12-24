@@ -1,0 +1,5 @@
+# Only for running tests on a laptop. Databricks already has everything it needs.
+pyspark[connect]==4.0.1
+pysail==0.8.0
+pytest>=8
+pyyaml>=6

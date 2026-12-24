@@ -1,0 +1,402 @@
+{
+  "datasets": [
+    {
+      "name": "daily",
+      "displayName": "Daily summary",
+      "queryLines": [
+        "SELECT * FROM workspace.pbm_gold.kpi_daily_summary"
+      ]
+    },
+    {
+      "name": "plan",
+      "displayName": "Reject rate by plan",
+      "queryLines": [
+        "SELECT * FROM workspace.pbm_gold.kpi_reject_rate_by_plan"
+      ]
+    },
+    {
+      "name": "codes",
+      "displayName": "Reject codes",
+      "queryLines": [
+        "SELECT concat(reject_code, ' ', reject_description) AS reject, rejected_claims FROM workspace.pbm_gold.kpi_reject_codes"
+      ]
+    },
+    {
+      "name": "spend",
+      "displayName": "Drug spend",
+      "queryLines": [
+        "SELECT * FROM workspace.pbm_gold.kpi_drug_spend_by_class"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "page1",
+      "displayName": "PBM claims overview",
+      "layout": [
+        {
+          "widget": {
+            "name": "title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## PBM claims overview"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "w0",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "daily",
+                  "fields": [
+                    {
+                      "name": "sum(total_claims)",
+                      "expression": "SUM(`total_claims`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(total_claims)",
+                  "displayName": "Total claims"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Total claims"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "w1",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "daily",
+                  "fields": [
+                    {
+                      "name": "sum(rejected_claims)",
+                      "expression": "SUM(`rejected_claims`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(rejected_claims)",
+                  "displayName": "Rejected claims"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Rejected claims"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "w2",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "daily",
+                  "fields": [
+                    {
+                      "name": "sum(net_plan_paid)",
+                      "expression": "SUM(`net_plan_paid`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(net_plan_paid)",
+                  "displayName": "Net plan paid"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Net plan paid"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 1,
+            "width": 2,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "w3",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "daily",
+                  "fields": [
+                    {
+                      "name": "calendar_date",
+                      "expression": "`calendar_date`"
+                    },
+                    {
+                      "name": "sum(net_plan_paid)",
+                      "expression": "SUM(`net_plan_paid`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "calendar_date",
+                  "scale": {
+                    "type": "temporal"
+                  },
+                  "displayName": "Calendar date"
+                },
+                "y": {
+                  "fieldName": "sum(net_plan_paid)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net plan paid"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Net plan paid by date of service"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "w4",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "plan",
+                  "fields": [
+                    {
+                      "name": "plan_name",
+                      "expression": "`plan_name`"
+                    },
+                    {
+                      "name": "sum(reject_rate_pct)",
+                      "expression": "SUM(`reject_rate_pct`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "plan_name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Plan name"
+                },
+                "y": {
+                  "fieldName": "sum(reject_rate_pct)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Reject rate pct"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Reject rate % by plan"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 3,
+            "width": 3,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "w5",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "codes",
+                  "fields": [
+                    {
+                      "name": "reject",
+                      "expression": "`reject`"
+                    },
+                    {
+                      "name": "sum(rejected_claims)",
+                      "expression": "SUM(`rejected_claims`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "reject",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Reject"
+                },
+                "y": {
+                  "fieldName": "sum(rejected_claims)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Rejected claims"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top reject codes"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "w6",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "spend",
+                  "fields": [
+                    {
+                      "name": "therapeutic_class",
+                      "expression": "`therapeutic_class`"
+                    },
+                    {
+                      "name": "sum(net_plan_paid)",
+                      "expression": "SUM(`net_plan_paid`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "therapeutic_class",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  },
+                  "displayName": "Therapeutic class"
+                },
+                "y": {
+                  "fieldName": "sum(net_plan_paid)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Net plan paid"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Net plan paid by therapeutic class"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 8,
+            "width": 3,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    }
+  ]
+}

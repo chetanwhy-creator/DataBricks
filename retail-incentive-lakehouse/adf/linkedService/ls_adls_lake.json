@@ -1,0 +1,9 @@
+{
+  "name": "ls_adls_lake",
+  "properties": {
+    "type": "AzureBlobFS",
+    "typeProperties": {
+      "url": "https://<lake-account>.dfs.core.windows.net/"
+    }
+  }
+}

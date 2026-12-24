@@ -1,0 +1,13 @@
+patient_id,first_name,last_name,birth_date,gender,phone,email,city,registered_on,updated_at
+P00011,Neha,Nair,2014-03-25,Male,5550012345,neha.p00011@example.com,Bengaluru,2024-07-29,2025-06-01 22:00:00
+P00046,Asha,Iyer,2003-12-10,Male,5550084880,asha.p00046@example.com,Mysuru,2025-03-20,2025-06-01 22:00:00
+P00051,Kavya,Shetty,1959-02-16,Male,5550020911,kavya.p00051@example.com,Bengaluru,2025-01-05,2025-06-01 22:00:00
+P00137,Asha,Thomas,1970-09-11,Male,5550054859,asha.p00137@example.com,Hubballi,2025-05-28,2025-06-01 22:00:00
+P00181,Ravi,Rao,1962-08-05,Male,5550045605,ravi.p00181@example.com,Bengaluru,2025-04-27,2025-06-01 22:00:00
+P00287,Imran,Das,1995-02-25,Female,5550030231,imran.p00287@example.com,Bengaluru,2024-09-12,2025-06-01 22:00:00
+P00301,Meera,Das,2015-03-21,Male,5550073134,meera.p00301@example.com,Bengaluru,2024-09-04,2025-06-01 22:00:00
+P00302,John,Das,2014-08-02,Female,5550014706,john.p00302@example.com,Bengaluru,2024-04-25,2025-06-01 22:00:00
+P00303,Kavya,Nair,2001-07-04,Male,5550001412,kavya.p00303@example.com,Bengaluru,2025-02-09,2025-06-01 22:00:00
+P00304,Imran,Khan,1984-10-31,Female,5550043933,imran.p00304@example.com,Bengaluru,2024-12-19,2025-06-01 22:00:00
+P00305,Sara,Thomas,1992-09-10,Male,5550060063,sara.p00305@example.com,Mysuru,2024-05-20,2025-06-01 22:00:00
+P00306,Neha,Gowda,2010-10-14,Female,5550077608,neha.p00306@example.com,Bengaluru,2024-11-06,2025-06-01 22:00:00

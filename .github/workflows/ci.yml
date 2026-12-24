@@ -1,0 +1,30 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - pbm-claims-lakehouse
+          - retail-incentive-lakehouse
+          - encompass-asset-tracking-migration
+          - ensurehealthplus-hospital-lakehouse
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install -r requirements-dev.txt
+      - name: Unit tests (Apache Spark)
+        run: pytest tests -q
+      - name: Full pipeline, end to end
+        run: python tests/run_local.py --runs 2 --replay
