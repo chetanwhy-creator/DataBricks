@@ -1,0 +1,24 @@
+resources:
+  jobs:
+    pbm_claims_monitor:
+      name: pbm-claims-monitor
+      description: Health checks one hour after the daily load
+      max_concurrent_runs: 1
+      schedule:
+        quartz_cron_expression: "0 0 7 * * ?"
+        timezone_id: Asia/Kolkata
+        pause_status: PAUSED          # change to UNPAUSED together with the load job
+      email_notifications:
+        on_failure:
+          - ${workspace.current_user.userName}
+      parameters:
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema_prefix
+          default: ${var.schema_prefix}
+        - name: alert_url
+          default: ""
+      tasks:
+        - task_key: monitor
+          notebook_task:
+            notebook_path: ../notebooks/08_monitor.py

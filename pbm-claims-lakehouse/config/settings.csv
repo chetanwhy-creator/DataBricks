@@ -1,0 +1,7 @@
+setting_name,setting_value,description
+max_days_supply,365,Rule R6: highest days supply accepted on a B1 claim
+monitor_max_hours_since_load,30,Health check: hours without new data before the load counts as late
+monitor_min_volume_pct,50,Health check: newest file must have at least this % of the average of the earlier files
+monitor_max_quarantine_pct,2,Health check: highest acceptable share of quarantined rows
+monitor_max_duplicate_pct,5,Health check: highest acceptable share of duplicate rows
+monitor_max_unmatched_days,3,Health check: days a reversal may wait for its claim

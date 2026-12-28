@@ -47,6 +47,23 @@ kpis = {
                COUNT_IF(f.claim_status = 'REVERSED') AS reversed_claims, SUM(f.net_paid_amount) AS net_plan_paid
         FROM {g('fact_claims')} f JOIN {g('dim_date')} d USING (date_key)
         GROUP BY d.calendar_date""",
+    # CR-001: what happened to claims that were rejected because a prior authorization was missing?
+    "kpi_prior_auth_followup": f"""
+        WITH rejected AS (
+            SELECT f.authorization_number, f.member_key, f.drug_key, f.plan_key, f.submitted_at, m.member_id, d.ndc, d.drug_name
+            FROM {g('fact_claims')} f JOIN {g('dim_member')} m USING (member_key) JOIN {g('dim_drug')} d USING (drug_key)
+            WHERE f.claim_status = 'REJECTED' AND f.reject_code = '75'),
+        latest_pa AS (
+            SELECT * FROM (SELECT p.*, ROW_NUMBER() OVER (PARTITION BY member_id, ndc ORDER BY requested_at DESC, pa_number DESC) AS rn
+                           FROM {cfg.table('silver', 'prior_authorizations')} p) WHERE rn = 1),
+        paid AS (SELECT member_key, drug_key, MAX(submitted_at) AS last_paid_at FROM {g('fact_claims')} WHERE claim_status = 'PAID' GROUP BY member_key, drug_key)
+        SELECT l.plan_name, r.drug_name, COALESCE(a.status, 'NOT_REQUESTED') AS pa_status, COUNT(*) AS rejected_claims,
+               COUNT_IF(p.last_paid_at > r.submitted_at) AS paid_later,
+               COUNT_IF(a.status = 'APPROVED' AND (p.last_paid_at IS NULL OR p.last_paid_at <= r.submitted_at)) AS approved_not_refilled
+        FROM rejected r JOIN {g('dim_plan')} l USING (plan_key)
+        LEFT JOIN latest_pa a ON a.member_id = r.member_id AND a.ndc = r.ndc
+        LEFT JOIN paid p ON p.member_key = r.member_key AND p.drug_key = r.drug_key
+        GROUP BY l.plan_name, r.drug_name, COALESCE(a.status, 'NOT_REQUESTED')""",
 }
 for name, query in kpis.items():
     spark.sql(query).write.format("delta").mode("overwrite").option("overwriteSchema", "true").saveAsTable(g(name))
@@ -62,3 +79,7 @@ display(spark.table(g("kpi_reject_codes")).orderBy("rejected_claims", ascending=
 # COMMAND ----------
 
 display(spark.table(g("kpi_drug_spend_by_class")).orderBy("net_plan_paid", ascending=False))
+
+# COMMAND ----------
+
+display(spark.table(g("kpi_prior_auth_followup")).groupBy("pa_status").sum("rejected_claims", "paid_later", "approved_not_refilled").orderBy("pa_status"))

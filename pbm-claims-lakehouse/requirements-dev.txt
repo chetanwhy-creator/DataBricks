@@ -3,3 +3,4 @@ pyspark[connect]==4.0.1
 pysail==0.8.0
 pytest>=8
 pyyaml>=6
+requests>=2.31

@@ -26,10 +26,10 @@ cfg = Config(dbutils.widgets.get("catalog"), dbutils.widgets.get("schema_prefix"
 
 # COMMAND ----------
 
-if cfg.catalog not in ("workspace", "main"):
+if cfg.catalog not in [row[0] for row in spark.sql("SHOW CATALOGS").collect()]:
     spark.sql(f"CREATE CATALOG IF NOT EXISTS {cfg.catalog}")
 
-for layer in ("bronze", "silver", "gold"):
+for layer in ("bronze", "silver", "gold", "ops"):
     spark.sql(f"CREATE SCHEMA IF NOT EXISTS {cfg.schema(layer)}")
 
 spark.sql(f"CREATE VOLUME IF NOT EXISTS {cfg.schema('bronze')}.landing")
@@ -45,5 +45,10 @@ os.makedirs(target, exist_ok=True)
 for name in sorted(os.listdir(source)):
     shutil.copyfile(f"{source}/{name}", f"{target}/{name}")
     print("copied", name)
+
+# Settings that business users may change (docs/configuration.md). Existing values are kept.
+from pbm.settings import load_defaults
+
+load_defaults(spark, cfg.table("ops", "app_settings"), os.path.abspath("../config/settings.csv"))
 
 print("\nSetup complete. Landing volume:", cfg.landing)

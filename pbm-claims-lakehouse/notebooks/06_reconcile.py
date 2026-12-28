@@ -58,6 +58,9 @@ checks = [
      value(f"SELECT SUM(net_paid_amount) FROM {fact}"), value(f"SELECT SUM(net_plan_paid) FROM {g('kpi_drug_spend_by_class')}")),
     ("KPI: claims by plan = fact rows",
      value(f"SELECT COUNT(*) FROM {fact}"), value(f"SELECT SUM(total_claims) FROM {g('kpi_reject_rate_by_plan')}")),
+    ("KPI: prior-auth follow-up covers every code 75 reject",
+     value(f"SELECT COUNT(*) FROM {fact} WHERE claim_status = 'REJECTED' AND reject_code = '75'"),
+     value(f"SELECT COALESCE(SUM(rejected_claims), 0) FROM {g('kpi_prior_auth_followup')}")),
 ]
 failures = record_checks(spark, checks, g("reconciliation_log"))
 

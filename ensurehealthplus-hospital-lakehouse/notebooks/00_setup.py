@@ -19,7 +19,7 @@ cfg = Config(dbutils.widgets.get("catalog"), dbutils.widgets.get("schema_prefix"
 
 # COMMAND ----------
 
-if cfg.catalog not in ("workspace", "main"):
+if cfg.catalog not in [row[0] for row in spark.sql("SHOW CATALOGS").collect()]:
     spark.sql(f"CREATE CATALOG IF NOT EXISTS {cfg.catalog}")
 
 for layer in ("bronze", "silver", "gold", "qa"):

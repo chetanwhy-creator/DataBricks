@@ -18,6 +18,7 @@ from pyspark.sql import functions as F
 from pbm.config import Config
 from pbm.delta_ops import get_watermark, merge_upsert, newer_than, set_watermark, write_table
 from pbm.quality import apply_rules, split_valid
+from pbm.settings import get_number
 from pbm.transforms import FILL_KEY, TXN_KEY, cast_claims, match_reversals, split_duplicates, unmatched_reversals
 
 cfg = Config(dbutils.widgets.get("catalog"), dbutils.widgets.get("schema_prefix"))
@@ -51,7 +52,8 @@ new_rows = new_rows.where(F.col("_ingested_at") <= F.lit(high_mark))
 
 # COMMAND ----------
 
-checked = apply_rules(cast_claims(new_rows), spark.table(cfg.table("bronze", "ref_reject_codes")))
+max_days_supply = get_number(spark, cfg.table("ops", "app_settings"), "max_days_supply")
+checked = apply_rules(cast_claims(new_rows), spark.table(cfg.table("bronze", "ref_reject_codes")), max_days_supply)
 valid, invalid = split_valid(checked)
 
 # The quarantine keeps the ORIGINAL text values, so somebody can see what was wrong and fix it.

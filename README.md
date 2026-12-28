@@ -8,7 +8,7 @@ Four data engineering projects with PySpark and Delta Lake. Each folder is compl
 
 | Project | What it shows |
 |---|---|
-| [PBM Claims Lakehouse](pbm-claims-lakehouse) | Medallion architecture, Auto Loader, 9 data-quality rules, claim reversal matching, star schema, reconciliation |
+| [PBM Claims Lakehouse](pbm-claims-lakehouse) | Medallion architecture, Auto Loader, 9 data-quality rules, claim reversal matching, star schema, reconciliation, REST API integration, monitoring, runbook |
 | [Retail Incentive Lakehouse](retail-incentive-lakehouse) | SCD Type 2, slab and tiered payouts, clawbacks, Azure Data Factory definitions, Power BI guide |
 | [Asset Tracking Migration](encompass-asset-tracking-migration) | Legacy PostgreSQL jobs moved to PySpark and Delta Live Tables, with 81 parity checks |
 | [Hospital Lakehouse with QA Suite](ensurehealthplus-hospital-lakehouse) | MySQL extracts, metadata-driven MERGE, quarantine with retry, test cases with a defect life cycle |

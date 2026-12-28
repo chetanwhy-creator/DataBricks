@@ -1,0 +1,352 @@
+[
+{
+"pa_number": "PA000001",
+"member_id": "M000000660",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-01 22:55:57",
+"decided_at": "2025-01-04 19:55:57",
+"valid_to": "2026-01-04",
+"updated_at": "2025-01-04 19:55:57"
+},
+{
+"pa_number": "PA000002",
+"member_id": "M000000022",
+"ndc": "99999101914",
+"status": "PENDING",
+"requested_at": "2025-01-02 12:18:41",
+"decided_at": null,
+"valid_to": null,
+"updated_at": "2025-01-02 12:18:41"
+},
+{
+"pa_number": "PA000003",
+"member_id": "M000000548",
+"ndc": "99999102010",
+"status": "PENDING",
+"requested_at": "2025-01-02 13:48:49",
+"decided_at": null,
+"valid_to": null,
+"updated_at": "2025-01-02 13:48:49"
+},
+{
+"pa_number": "PA000004",
+"member_id": "M000000193",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-02 06:09:41",
+"decided_at": "2025-01-04 02:09:41",
+"valid_to": "2026-01-04",
+"updated_at": "2025-01-04 02:09:41"
+},
+{
+"pa_number": "PA000005",
+"member_id": "M000000785",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-03 16:18:16",
+"decided_at": "2025-01-06 11:18:16",
+"valid_to": "2026-01-06",
+"updated_at": "2025-01-06 11:18:16"
+},
+{
+"pa_number": "PA000006",
+"member_id": "M000000324",
+"ndc": "99999100313",
+"status": "APPROVED",
+"requested_at": "2025-01-03 13:43:29",
+"decided_at": "2025-01-06 07:43:29",
+"valid_to": "2026-01-06",
+"updated_at": "2025-01-06 07:43:29"
+},
+{
+"pa_number": "PA000007",
+"member_id": "M000000056",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-02 19:10:36",
+"decided_at": "2025-01-05 10:10:36",
+"valid_to": "2026-01-05",
+"updated_at": "2025-01-05 10:10:36"
+},
+{
+"pa_number": "PA000008",
+"member_id": "M000000321",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-03 02:15:05",
+"decided_at": "2025-01-04 00:15:05",
+"valid_to": "2026-01-04",
+"updated_at": "2025-01-04 00:15:05"
+},
+{
+"pa_number": "PA000009",
+"member_id": "M000000455",
+"ndc": "99999100313",
+"status": "APPROVED",
+"requested_at": "2025-01-04 04:40:07",
+"decided_at": "2025-01-06 19:40:07",
+"valid_to": "2026-01-06",
+"updated_at": "2025-01-06 19:40:07"
+},
+{
+"pa_number": "PA000010",
+"member_id": "M000000022",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-04 13:35:35",
+"decided_at": "2025-01-05 00:35:35",
+"valid_to": "2026-01-05",
+"updated_at": "2025-01-05 00:35:35"
+},
+{
+"pa_number": "PA000011",
+"member_id": "M000000024",
+"ndc": "99999100313",
+"status": "APPROVED",
+"requested_at": "2025-01-03 21:51:31",
+"decided_at": "2025-01-06 05:51:31",
+"valid_to": "2026-01-06",
+"updated_at": "2025-01-06 05:51:31"
+},
+{
+"pa_number": "PA000012",
+"member_id": "M000000466",
+"ndc": "99999101914",
+"status": "DENIED",
+"requested_at": "2025-01-05 09:53:55",
+"decided_at": "2025-01-08 00:53:55",
+"valid_to": null,
+"updated_at": "2025-01-08 00:53:55"
+},
+{
+"pa_number": "PA000013",
+"member_id": "M000000039",
+"ndc": "99999101914",
+"status": "DENIED",
+"requested_at": "2025-01-05 14:46:14",
+"decided_at": "2025-01-07 01:46:14",
+"valid_to": null,
+"updated_at": "2025-01-07 01:46:14"
+},
+{
+"pa_number": "PA000014",
+"member_id": "M000000225",
+"ndc": "99999101914",
+"status": "DENIED",
+"requested_at": "2025-01-06 07:06:39",
+"decided_at": "2025-01-06 14:06:39",
+"valid_to": null,
+"updated_at": "2025-01-06 14:06:39"
+},
+{
+"pa_number": "PA000015",
+"member_id": "M000000139",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-06 14:20:14",
+"decided_at": "2025-01-08 07:20:14",
+"valid_to": "2026-01-08",
+"updated_at": "2025-01-08 07:20:14"
+},
+{
+"pa_number": "PA000016",
+"member_id": "M000000544",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-06 07:04:26",
+"decided_at": "2025-01-06 12:04:26",
+"valid_to": "2026-01-06",
+"updated_at": "2025-01-06 12:04:26"
+},
+{
+"pa_number": "PA000017",
+"member_id": "M000000580",
+"ndc": "99999100313",
+"status": "DENIED",
+"requested_at": "2025-01-06 08:57:15",
+"decided_at": "2025-01-07 11:57:15",
+"valid_to": null,
+"updated_at": "2025-01-07 11:57:15"
+},
+{
+"pa_number": "PA000018",
+"member_id": "M000000102",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-06 22:00:24",
+"decided_at": "2025-01-09 16:00:24",
+"valid_to": "2026-01-09",
+"updated_at": "2025-01-09 16:00:24"
+},
+{
+"pa_number": "PA000019",
+"member_id": "M000000161",
+"ndc": "99999100313",
+"status": "APPROVED",
+"requested_at": "2025-01-07 02:40:25",
+"decided_at": "2025-01-09 23:40:25",
+"valid_to": "2026-01-09",
+"updated_at": "2025-01-09 23:40:25"
+},
+{
+"pa_number": "PA000020",
+"member_id": "M000000614",
+"ndc": "99999100313",
+"status": "PENDING",
+"requested_at": "2025-01-07 17:35:35",
+"decided_at": null,
+"valid_to": null,
+"updated_at": "2025-01-07 17:35:35"
+},
+{
+"pa_number": "PA000021",
+"member_id": "M000000085",
+"ndc": "99999100313",
+"status": "APPROVED",
+"requested_at": "2025-01-07 03:04:22",
+"decided_at": "2025-01-10 03:04:22",
+"valid_to": "2026-01-10",
+"updated_at": "2025-01-10 03:04:22"
+},
+{
+"pa_number": "PA000022",
+"member_id": "M000000138",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-07 20:23:57",
+"decided_at": "2025-01-09 23:23:57",
+"valid_to": "2026-01-09",
+"updated_at": "2025-01-09 23:23:57"
+},
+{
+"pa_number": "PA000023",
+"member_id": "M000000700",
+"ndc": "99999101914",
+"status": "PENDING",
+"requested_at": "2025-01-07 14:56:17",
+"decided_at": null,
+"valid_to": null,
+"updated_at": "2025-01-07 14:56:17"
+},
+{
+"pa_number": "PA000024",
+"member_id": "M000000544",
+"ndc": "99999100313",
+"status": "APPROVED",
+"requested_at": "2025-01-08 20:39:36",
+"decided_at": "2025-01-11 03:39:36",
+"valid_to": "2026-01-11",
+"updated_at": "2025-01-11 03:39:36"
+},
+{
+"pa_number": "PA000025",
+"member_id": "M000000042",
+"ndc": "99999102010",
+"status": "DENIED",
+"requested_at": "2025-01-08 22:18:05",
+"decided_at": "2025-01-10 14:18:05",
+"valid_to": null,
+"updated_at": "2025-01-10 14:18:05"
+},
+{
+"pa_number": "PA000026",
+"member_id": "M000000551",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-08 05:26:40",
+"decided_at": "2025-01-09 09:26:40",
+"valid_to": "2026-01-09",
+"updated_at": "2025-01-09 09:26:40"
+},
+{
+"pa_number": "PA000027",
+"member_id": "M000000131",
+"ndc": "99999101914",
+"status": "PENDING",
+"requested_at": "2025-01-09 16:47:43",
+"decided_at": null,
+"valid_to": null,
+"updated_at": "2025-01-09 16:47:43"
+},
+{
+"pa_number": "PA000028",
+"member_id": "M000000247",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-10 10:48:00",
+"decided_at": "2025-01-13 03:48:00",
+"valid_to": "2026-01-13",
+"updated_at": "2025-01-13 03:48:00"
+},
+{
+"pa_number": "PA000029",
+"member_id": "M000000177",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-10 17:24:18",
+"decided_at": "2025-01-12 18:24:18",
+"valid_to": "2026-01-12",
+"updated_at": "2025-01-12 18:24:18"
+},
+{
+"pa_number": "PA000030",
+"member_id": "M000000227",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-09 17:22:03",
+"decided_at": "2025-01-10 16:22:03",
+"valid_to": "2026-01-10",
+"updated_at": "2025-01-10 16:22:03"
+},
+{
+"pa_number": "PA000031",
+"member_id": "M000000338",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-10 01:07:17",
+"decided_at": "2025-01-12 20:07:17",
+"valid_to": "2026-01-12",
+"updated_at": "2025-01-12 20:07:17"
+},
+{
+"pa_number": "PA000032",
+"member_id": "M000000786",
+"ndc": "99999101914",
+"status": "APPROVED",
+"requested_at": "2025-01-11 00:16:43",
+"decided_at": "2025-01-11 19:16:43",
+"valid_to": "2026-01-11",
+"updated_at": "2025-01-11 19:16:43"
+},
+{
+"pa_number": "PA000033",
+"member_id": "M000000503",
+"ndc": "99999100313",
+"status": "APPROVED",
+"requested_at": "2025-01-11 18:53:47",
+"decided_at": "2025-01-13 01:53:47",
+"valid_to": "2026-01-13",
+"updated_at": "2025-01-13 01:53:47"
+},
+{
+"pa_number": "PA000034",
+"member_id": "M000000276",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-11 23:30:13",
+"decided_at": "2025-01-14 19:30:13",
+"valid_to": "2026-01-14",
+"updated_at": "2025-01-14 19:30:13"
+},
+{
+"pa_number": "PA000035",
+"member_id": "M000000266",
+"ndc": "99999102010",
+"status": "APPROVED",
+"requested_at": "2025-01-11 04:33:02",
+"decided_at": "2025-01-12 11:33:02",
+"valid_to": "2026-01-12",
+"updated_at": "2025-01-12 11:33:02"
+}
+]

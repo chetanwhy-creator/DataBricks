@@ -5,7 +5,7 @@ A Databricks Medallion lakehouse for US Pharmacy Benefit Management (PBM) claims
 
 > Portfolio project. All members, pharmacies, prescribers, NDCs and amounts are synthetic.
 
-**Stack:** Databricks, PySpark, Spark SQL, Delta Lake, Auto Loader, Unity Catalog, Databricks Jobs, AI/BI dashboard, pytest
+**Stack:** Databricks, PySpark, Spark SQL, Delta Lake, Auto Loader, Unity Catalog, Databricks Jobs, REST API integration, AI/BI dashboard, pytest
 
 ```mermaid
 flowchart LR
@@ -16,6 +16,7 @@ flowchart LR
   D --> T[(claim_transactions)]
   T -->|match B2 to B1| C[(claims<br/>PAID / REJECTED / REVERSED)]
   C -->|incremental MERGE| G[(fact_claims<br/>+ 6 dimensions)]
+  API[Prior-authorization<br/>REST API] -->|paging, retries| PA[(prior_authorizations)] --> K
   G --> K[(KPI tables)] --> R{Reconciliation}
   R -->|tie out| DB[Dashboard]
   R -->|any mismatch| E[Job fails, email]
@@ -44,6 +45,7 @@ It reads `workspace.pbm_gold`; change the dataset queries if you use other names
 | = loaded transactions + quarantined + duplicates | 4,313 + 20 + 486 |
 | Claims in `fact_claims` | 4,126 |
 | Reversals received / matched / waiting for a claim | 187 / 185 / 2 |
+| Rejects with code 75: approved / denied / pending / not requested | 17 / 5 / 9 / 10 |
 | Gross paid / reversed / net paid | 505,597.84 / 15,659.81 / 489,938.03 |
 
 ## How the difficult parts work
@@ -74,6 +76,22 @@ again, and because all writes are MERGEs on a business key, nothing is counted t
 **Reconciliation demo.** Run `90_demo_break_and_restore` with `action = break`, then `06_reconcile`: it fails and names the checks.
 `action = restore` uses Delta time travel to undo the change.
 
+## Operating the application
+
+| Task | Where |
+|---|---|
+| API integration with paging, retries and incremental reads | `src/pbm/api_client.py`, `notebooks/02b_api_prior_auth.py` |
+| Health checks, as a separate job `pbm-claims-monitor` | `src/pbm/monitoring.py`, `notebooks/08_monitor.py` |
+| Change a business limit without code, with a change log | `notebooks/91_change_setting.py`, [configuration register](docs/configuration.md) |
+| Solve failures and slow runs | [Runbook](docs/runbook.md), `notebooks/92_troubleshooting_lab.py` |
+| From request to release | [CR-001](docs/changes/CR-001-prior-authorization.md), [CHANGELOG](CHANGELOG.md) |
+| Low-code extensions: SQL alerts, Power Automate, Power Apps | [Guide](docs/low_code.md) |
+| Start as a new team member | [Onboarding](docs/onboarding.md) |
+| Run on Azure Databricks | [Guide](docs/azure_databricks.md) |
+
+By default the API is a small mock server that the notebook starts itself, because Free Edition restricts outbound internet access. To see the retries, start with an
+empty schema and `batch = all`: more than one page is read, and two calls fail on purpose.
+
 ## Structure
 
 | Path | Content |
@@ -83,14 +101,16 @@ again, and because all writes are MERGEs on a business key, nothing is counted t
 | `src/pbm` | Transformations, quality rules, Delta helpers |
 | `resources`, `databricks.yml` | Job definition and bundle |
 | `dashboards` | Dashboard file |
-| `tools/generate_data.py` | Creates the data (fixed seed) |
+| `config`, `data/api` | Default settings, data of the mock API |
+| `docs`, `sql` | Guides and monitoring queries |
+| `tools` | Create the claim data and the API data (fixed seeds) |
 
 ## Tests
 
 ```bash
 cd pbm-claims-lakehouse
 pip install -r requirements-dev.txt     # Python 3.10+ and Java 17 or 21
-pytest tests -q                          # 18 unit tests on Apache Spark
+pytest tests -q                          # 35 unit tests
 python tests/run_local.py --runs 3 --replay --show
 ```
 
